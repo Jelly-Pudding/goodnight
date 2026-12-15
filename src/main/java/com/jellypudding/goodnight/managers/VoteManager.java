@@ -9,7 +9,7 @@ import java.util.Set;
 
 public class VoteManager {
 
-    private static final long MORNING_TIME = 1000; // tick 1000 = 6:00 AM
+    private static final long MORNING_TIME = 1000; // tick 1000 = 7:00 AM
 
     // Valid night window: anything outside the "day" band (500, 11000)
     private static final long DAY_START = 500;
@@ -17,9 +17,19 @@ public class VoteManager {
 
     private final Set<Player> voters = new HashSet<>();
     private final double sleepPercentage;
+    private long votedNight = Long.MIN_VALUE;
 
     public VoteManager(double sleepPercentage) {
         this.sleepPercentage = sleepPercentage;
+    }
+
+    // Votes from a night that was not skipped must not count towards the next one.
+    public void dropVotesFromEarlierNights(World world) {
+        long night = Math.floorDiv(world.getFullTime() - DAY_END, 24000);
+        if (night != votedNight) {
+            voters.clear();
+            votedNight = night;
+        }
     }
 
     public boolean addVote(Player player) {
@@ -44,7 +54,8 @@ public class VoteManager {
     }
 
     public int getRequiredCount() {
-        return (int) Math.ceil(getTotalOnline() * sleepPercentage);
+        // The margin keeps a product like 7.000000000000001 from asking for an eighth vote.
+        return (int) Math.ceil(getTotalOnline() * sleepPercentage - 1e-9);
     }
 
     public double getSleepPercentage() {
@@ -64,8 +75,7 @@ public class VoteManager {
     }
 
     public boolean hasReachedThreshold() {
-        int total = getTotalOnline();
-        return total > 0 && (double) getVoterCount() / total >= sleepPercentage;
+        return getTotalOnline() > 0 && getVoterCount() >= getRequiredCount();
     }
 
     public boolean trySkipNight(World overworld) {

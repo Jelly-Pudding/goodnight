@@ -30,6 +30,7 @@ public class GoodnightListener implements Listener {
             World overworld = voteManager.getOverworld();
             if (overworld == null || !voteManager.isNight(overworld)) return;
 
+            voteManager.dropVotesFromEarlierNights(overworld);
             int total = voteManager.getTotalOnline();
             int voted = voteManager.getVoterCount();
 

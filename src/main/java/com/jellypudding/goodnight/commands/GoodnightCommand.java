@@ -35,6 +35,8 @@ public class GoodnightCommand implements CommandExecutor {
             return true;
         }
 
+        voteManager.dropVotesFromEarlierNights(overworld);
+
         if (voteManager.hasVoted(player)) {
             player.sendMessage(Component.text("You have already said goodnight.", NamedTextColor.RED));
             return true;

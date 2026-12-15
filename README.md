@@ -16,6 +16,9 @@ sleep-percentage: 66.6
 ## Commands
 - `/goodnight [custom message]`: Announces that a player is ready to skip the night. A custom message can be optionally added.
 
+## Discord
+With [DiscordRelay](https://github.com/Jelly-Pudding/minecraft-discord-relay) installed each goodnight is sent to Discord too. The plugin works the same without it.
+
 ## Permissions
 - `goodnight.use`: Allows the player to use the goodnight command (default: true)
 

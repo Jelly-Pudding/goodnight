@@ -1,8 +1,10 @@
 package com.jellypudding.goodnight.commands;
 
+import com.jellypudding.goodnight.integration.DiscordHook;
 import com.jellypudding.goodnight.managers.VoteManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -45,15 +47,17 @@ public class GoodnightCommand implements CommandExecutor {
         voteManager.addVote(player);
 
         String customMessage = args.length > 0 ? String.join(" ", args) : null;
-        Bukkit.getServer().broadcast(buildVoteMessage(player, customMessage));
+        Component goodnight = buildGoodnight(customMessage);
+        Bukkit.getServer().broadcast(player.displayName().append(goodnight));
+        DiscordHook.announceGoodnight(player.getName(),
+                PlainTextComponentSerializer.plainText().serialize(goodnight).strip());
 
         voteManager.trySkipNight(overworld);
         return true;
     }
 
-    private Component buildVoteMessage(Player player, String customMessage) {
-        Component base = player.displayName()
-                .append(Component.text(" says goodnight", NamedTextColor.WHITE));
+    private Component buildGoodnight(String customMessage) {
+        Component base = Component.text(" says goodnight", NamedTextColor.WHITE);
         if (customMessage != null) {
             return base.append(Component.text(" " + customMessage, NamedTextColor.WHITE));
         }

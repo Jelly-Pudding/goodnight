@@ -5,6 +5,7 @@ api-version: '26.4'
 description: "Allows players to vote for skipping the night by saying /goodnight."
 author: AlphaAlex115
 website: www.minecraftoffline.net
+softdepend: [DiscordRelay]
 
 commands:
   goodnight:

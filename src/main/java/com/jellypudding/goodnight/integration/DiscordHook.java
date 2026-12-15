@@ -3,8 +3,12 @@ package com.jellypudding.goodnight.integration;
 import com.jellypudding.discordRelay.DiscordRelayAPI;
 import org.bukkit.Bukkit;
 
+import java.awt.Color;
+
 // See https://github.com/Jelly-Pudding/minecraft-discord-relay
 public final class DiscordHook {
+
+    private static final Color NIGHT_COLOUR = new Color(65, 105, 225);
 
     private DiscordHook() {}
 
@@ -12,8 +16,8 @@ public final class DiscordHook {
         if (!Bukkit.getPluginManager().isPluginEnabled("DiscordRelay")) return;
         try {
             if (DiscordRelayAPI.isReady()) {
-                // Sent as chat for its word filter. A player may add any text to a goodnight.
-                DiscordRelayAPI.sendPlayerMessage(playerName, message);
+                // An event and not chat. Anyone can type the same words in chat.
+                DiscordRelayAPI.sendPlayerEvent(playerName, message, NIGHT_COLOUR);
             }
         } catch (LinkageError ignored) {
         }

@@ -11,7 +11,7 @@ public class VoteManager {
 
     private static final long MORNING_TIME = 1000; // tick 1000 = 7:00 AM
 
-    // Valid night window: anything outside the "day" band (500, 11000)
+    // Night is any time outside the day band of 500 to 11000.
     private static final long DAY_START = 500;
     private static final long DAY_END   = 11000;
 
